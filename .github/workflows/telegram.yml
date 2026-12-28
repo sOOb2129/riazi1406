@@ -44,6 +44,8 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          TOKEN=$(printf '%s' "$TOKEN" | tr -d '[:space:]')
+          CHAT_ID=$(printf '%s' "$CHAT_ID" | tr -d '[:space:]')
           if [ -z "$TOKEN" ] || [ -z "$CHAT_ID" ]; then
             echo "::error::TELEGRAM_BOT_TOKEN یا TELEGRAM_CHAT_ID توی Secrets ریپو تنظیم نشده."
             exit 1
