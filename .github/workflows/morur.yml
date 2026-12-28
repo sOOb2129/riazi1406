@@ -1,0 +1,26 @@
+name: یادآور مرور
+
+on:
+  schedule:
+    # هر روز حدود ۷:۱۷ صبح به وقت تهران (۳:۴۷ UTC)
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'برای امتحان: تاریخ میلادی «امروز»، مثلاً 2026-12-29 (خالی = امروز واقعی)'
+        required: false
+
+jobs:
+  morur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: ارسال مرور امروز
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MORUR_DATE: ${{ github.event.inputs.date }}
+        run: python3 rahnama/morur.py
