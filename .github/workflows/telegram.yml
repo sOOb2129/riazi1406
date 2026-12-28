@@ -54,10 +54,14 @@ jobs:
           while IFS= read -r f; do
             [ -f "$f" ] || continue
             name=$(basename "$f" .html)
+            case "$f" in
+              kholase/*) cap="📘 خلاصه‌ی امروز: $name
+          فایل رو باز کن (با مرورگر گوشی یا لپ‌تاپ)." ;;
+              *) cap="📌 $name" ;;
+            esac
             resp=$(curl -sS \
               --form-string chat_id="$CHAT_ID" \
-              --form-string caption="📘 خلاصه‌ی امروز: $name
-          فایل رو باز کن (با مرورگر گوشی یا لپ‌تاپ)." \
+              --form-string caption="$cap" \
               -F document=@"$f" \
               "https://api.telegram.org/bot${TOKEN}/sendDocument")
             if echo "$resp" | grep -q '"ok":true'; then
