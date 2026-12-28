@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="nojs">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خلاصه انتگرال ۱</title>
 <meta name="claude:search" content="خلاصه‌ی جلسه ۱۶ ریاضی عمومی درباره‌ی انتگرال برای کنکور ارشد، به زبان محاوره‌ای فارسی. شامل برگه‌ی تقلب فرمول‌ها و خواص، جدول قابل جستجوی «الگو ← حرکت» برای تشخیص روش حل تست، تله‌های رایج، فلش‌کارت‌های تعاملی و خودآزمایی. شبیه یک جزوه‌ی مرور یا cheat sheet آموزشی با فرمول‌های ریاضی خوش‌خوان.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ebebf3);--mut:light-dark(#5b5866,#a4a4ba);--line:light-dark(#e3e2ea,#272a3c);--pan:light-dark(#f4f4f8,#151828);--acc:light-dark(#1d2bd8,#8b94ff);--hero:light-dark(#1d2bd8,#121866);--g:light-dark(#08794a,#55d69a);--r:light-dark(#c4261d,#ff8078);--p:light-dark(#7a2fb0,#c993f2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 Vazirmatn,system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.25;margin:0}
 h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:10px}
 h3{font-size:19px;font-weight:700;margin:34px 0 10px}
 .band{padding-block:clamp(30px,4.5vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin-inline:auto}
 .lead{color:var(--mut);max-width:68ch;margin:0 0 8px}
-.katex{direction:ltr;unicode-bidi:isolate;font-size:1.06em}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.06em;white-space:normal}
+.nojs .jsonly{display:none!important}
 .katex-display{direction:ltr;margin:14px 0;overflow-x:auto;overflow-y:hidden;padding-block:4px}
 .scroll,pre{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
@@ -240,7 +241,7 @@ td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
   <div class="wrap">
     <h2>الگو ← حرکت</h2>
     <p class="lead">سر جلسه شکل سؤال رو توی ستون اول پیدا کن و حرکت ستون دوم رو بزن. هر ردیف از یکی از تست‌های جزوه اومده. اگه یه کلمه یا علامت توی ذهنته (مثلاً «رادیکال»، «cosh» یا «ت۵»)، جستجوش کن.</p>
-    <div class="find">
+    <div class="find jsonly">
       <input id="q" type="search" placeholder="جستجو: رادیکال، ln، tan، ت۱۲ …" aria-label="جستجو در جدول الگوها" autocomplete="off">
       <span id="cnt"></span>
     </div>
@@ -306,18 +307,19 @@ td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .meter{flex:1 1 220px;max-width:380px;height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
 .meter i{display:block;height:100%}
 .meter .k{background:var(--g)}.meter .w{background:var(--r)}
+.score{display:flex;gap:14px;flex-wrap:wrap}.score b{font-weight:700}.score .sk{color:var(--g)}.score .sw{color:var(--r)}
 .chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--acc)}
 .btn{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.btn:focus-visible,.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn:focus-visible,.card .qq:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.card{background:var(--bg);border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.card{background:var(--bg);border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);transition:border-color .15s;align-self:start}
 .card[hidden]{display:none}
-.card .qq{font-weight:700}
-.card .aa{display:none;border-top:1px dashed var(--line);padding-top:10px}
-.card.open .aa{display:block}
-.card .hint{color:var(--mut);font-size:13.5px}
-.card.open .hint{display:none}
+.card .qq{font-weight:700;cursor:pointer;list-style:none;display:block}
+.card .qq::-webkit-details-marker{display:none}
+.card .aa{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.card .hint{display:block;color:var(--mut);font-size:13.5px;font-weight:400;margin-top:8px}
+.card[open] .hint{display:none}
 .card.k{border-color:var(--g)}.card.w{border-color:var(--r)}
 .marks{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .marks .ok{border-color:var(--g);color:var(--g)}.marks .no{border-color:var(--r);color:var(--r)}
@@ -326,25 +328,25 @@ td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
   <div class="wrap">
     <h2>فلش‌کارت‌ها</h2>
     <p class="lead">سؤال رو بخون و اول جوابش رو توی ذهنت بگو. بعد روی کارت بزن و جوابت رو چک کن. اونایی که بلد نبودی رو مرور بعدی دوباره بزن.</p>
-    <div class="bar">
+    <div class="bar jsonly">
       <div class="meter" aria-hidden="true"><i class="k" id="mk"></i><i class="w" id="mw"></i></div>
-      <span id="score" aria-live="polite"></span>
+      <span id="score" class="score" aria-live="polite"></span>
       <label class="chk"><input type="checkbox" id="onlyweak"> فقط اونایی که بلد نبودم</label>
       <button class="btn" id="reset" type="button">از اول</button>
     </div>
     <div class="grid" id="deck">
-      <article class="card" tabindex="0" data-id="c1"><div class="qq">\(\int\frac{dx}{x}\) چی می‌شه؟ چرا فرمول توان جواب نمی‌ده؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(\ln|x|+C\). فرمول توان فقط برای n ≠ −1 کار می‌کنه.</div></article>
-      <article class="card" tabindex="0" data-id="c2"><div class="qq">\(\int\sin ax\,dx\) و \(\int\cos ax\,dx\)؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(-\frac1a\cos ax+C\) و \(\frac1a\sin ax+C\)</div></article>
-      <article class="card" tabindex="0" data-id="c3"><div class="qq">\(\int\frac{dx}{a^2+x^2}\) و \(\int\frac{dx}{\sqrt{a^2-x^2}}\)؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(\frac1a\tan^{-1}\frac xa\) و \(\sin^{-1}\frac xa\)، هر دو + C</div></article>
-      <article class="card" tabindex="0" data-id="c4"><div class="qq">\(\int\sec ax\,dx\)؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(\frac1a\ln|\sec ax+\tan ax|+C\)</div></article>
-      <article class="card" tabindex="0" data-id="c5"><div class="qq">سه تا راه برای پیدا کردن t توی تغییر متغیر؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">۱. عبارتی که زیر توان یا رادیکاله ۲. عبارتی که مشتقش کنار dx ضرب شده ۳. مشتق عبارت‌های معروف</div></article>
-      <article class="card" tabindex="0" data-id="c6"><div class="qq">بعد از تغییر متغیر یه x اضافه موند. چی‌کار می‌کنی؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">لم ۳: x رو از رابطه‌ی t برحسب t می‌نویسی. مثلاً توی \(\int x(x-1)^{100}dx\) با \(t=x-1\)، می‌شه \(x=t+1\).</div></article>
-      <article class="card" tabindex="0" data-id="c7"><div class="qq">\(\int\frac{dx}{x\ln x}\)؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(t=\ln x\)، \(dt=\frac{dx}x\) ← \(\int\frac{dt}t=\ln|\ln x|+C\)</div></article>
-      <article class="card" tabindex="0" data-id="c8"><div class="qq">\(\int\sqrt{1+\sin x}\,dx\): حرکت کلیدی چیه؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(1+\sin x=\left(\sin\frac x2+\cos\frac x2\right)^2\)، پس رادیکال با مربع می‌ره (با قدرمطلق) ← \(2\sin\frac x2-2\cos\frac x2+C\)</div></article>
-      <article class="card" tabindex="0" data-id="c9"><div class="qq">\(\int\frac{x^2}{x^6+64}dx\): t چیه؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(t=x^3\)، چون \(x^6=t^2\) و \(dt=3x^2dx\) ← \(\frac13\int\frac{dt}{t^2+64}=\frac1{24}\tan^{-1}\frac{x^3}8+C\)</div></article>
-      <article class="card" tabindex="0" data-id="c10"><div class="qq">\(\int\frac{dx}{e^x+1}\): حرکت کلیدی چیه؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(e^x\) رو توی صورت اضافه و کم کن: \(1-\frac{e^x}{e^x+1}\) ← \(x-\ln(e^x+1)+C\)</div></article>
-      <article class="card" tabindex="0" data-id="c11"><div class="qq">\(\int\frac{dt}{\cosh t}\) رو از چه دو راهی می‌شه حل کرد؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">راه ۱: \(\cosh t=\frac{e^t+e^{-t}}2\) ← \(\frac{2e^t}{e^{2t}+1}\) و \(u=e^t\). راه ۲: ضرب در \(\frac{\cosh t}{\cosh t}\) ← \(\frac{\cosh t}{1+\sinh^2t}\) و \(u=\sinh t\). جواب: \(\tan^{-1}(\sinh t)+C\)</div></article>
-      <article class="card" tabindex="0" data-id="c12"><div class="qq">سه تا ناحیه با مقدارهای 3 و 5− و 3. انتگرال چند می‌شه؟ مساحت چی؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">انتگرال = 3 − 5 + 3 = 1 و مساحت = 3 + 5 + 3 = 11</div></article>
+      <details class="card" data-id="c1"><summary class="qq">\(\int\frac{dx}{x}\) چی می‌شه؟ چرا فرمول توان جواب نمی‌ده؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">\(\ln|x|+C\). فرمول توان فقط برای n ≠ −1 کار می‌کنه.</div></details>
+      <details class="card" data-id="c2"><summary class="qq">\(\int\sin ax\,dx\) و \(\int\cos ax\,dx\)؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">\(-\frac1a\cos ax+C\) و \(\frac1a\sin ax+C\)</div></details>
+      <details class="card" data-id="c3"><summary class="qq">\(\int\frac{dx}{a^2+x^2}\) و \(\int\frac{dx}{\sqrt{a^2-x^2}}\)؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">\(\frac1a\tan^{-1}\frac xa\) و \(\sin^{-1}\frac xa\)، هر دو + C</div></details>
+      <details class="card" data-id="c4"><summary class="qq">\(\int\sec ax\,dx\)؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">\(\frac1a\ln|\sec ax+\tan ax|+C\)</div></details>
+      <details class="card" data-id="c5"><summary class="qq">سه تا راه برای پیدا کردن t توی تغییر متغیر؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">۱. عبارتی که زیر توان یا رادیکاله ۲. عبارتی که مشتقش کنار dx ضرب شده ۳. مشتق عبارت‌های معروف</div></details>
+      <details class="card" data-id="c6"><summary class="qq">بعد از تغییر متغیر یه x اضافه موند. چی‌کار می‌کنی؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">لم ۳: x رو از رابطه‌ی t برحسب t می‌نویسی. مثلاً توی \(\int x(x-1)^{100}dx\) با \(t=x-1\)، می‌شه \(x=t+1\).</div></details>
+      <details class="card" data-id="c7"><summary class="qq">\(\int\frac{dx}{x\ln x}\)؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">\(t=\ln x\)، \(dt=\frac{dx}x\) ← \(\int\frac{dt}t=\ln|\ln x|+C\)</div></details>
+      <details class="card" data-id="c8"><summary class="qq">\(\int\sqrt{1+\sin x}\,dx\): حرکت کلیدی چیه؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">\(1+\sin x=\left(\sin\frac x2+\cos\frac x2\right)^2\)، پس رادیکال با مربع می‌ره (با قدرمطلق) ← \(2\sin\frac x2-2\cos\frac x2+C\)</div></details>
+      <details class="card" data-id="c9"><summary class="qq">\(\int\frac{x^2}{x^6+64}dx\): t چیه؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">\(t=x^3\)، چون \(x^6=t^2\) و \(dt=3x^2dx\) ← \(\frac13\int\frac{dt}{t^2+64}=\frac1{24}\tan^{-1}\frac{x^3}8+C\)</div></details>
+      <details class="card" data-id="c10"><summary class="qq">\(\int\frac{dx}{e^x+1}\): حرکت کلیدی چیه؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">\(e^x\) رو توی صورت اضافه و کم کن: \(1-\frac{e^x}{e^x+1}\) ← \(x-\ln(e^x+1)+C\)</div></details>
+      <details class="card" data-id="c11"><summary class="qq">\(\int\frac{dt}{\cosh t}\) رو از چه دو راهی می‌شه حل کرد؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">راه ۱: \(\cosh t=\frac{e^t+e^{-t}}2\) ← \(\frac{2e^t}{e^{2t}+1}\) و \(u=e^t\). راه ۲: ضرب در \(\frac{\cosh t}{\cosh t}\) ← \(\frac{\cosh t}{1+\sinh^2t}\) و \(u=\sinh t\). جواب: \(\tan^{-1}(\sinh t)+C\)</div></details>
+      <details class="card" data-id="c12"><summary class="qq">سه تا ناحیه با مقدارهای 3 و 5− و 3. انتگرال چند می‌شه؟ مساحت چی؟<span class="hint">بزن تا جواب بیاد</span></summary><div class="aa">انتگرال = 3 − 5 + 3 = 1 و مساحت = 3 + 5 + 3 = 11</div></details>
     </div>
   </div>
 </section>
@@ -405,7 +407,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
     const n = cards.length;
     $('mk').style.width = (st.k.length / n * 100) + '%';
     $('mw').style.width = (st.w.length / n * 100) + '%';
-    $('score').textContent = fa(st.k.length) + ' بلد · ' + fa(st.w.length) + ' نبلد · ' + fa(n - st.k.length - st.w.length) + ' مونده';
+    $('score').innerHTML = '<span class="sk">بلد بودم: <b>' + fa(st.k.length) + '</b></span><span class="sw">بلد نبودم: <b>' + fa(st.w.length) + '</b></span><span>مونده: <b>' + fa(n - st.k.length - st.w.length) + '</b></span>';
     $('onlyweak').checked = st.ow;
   };
 
@@ -426,23 +428,17 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
   $('deck').addEventListener('click', e => {
     const b = e.target.closest('button[data-v]');
     const c = e.target.closest('.card');
-    if (!c) return;
-    if (b) {
+    if (!c || !b) return;
+    {
       const id = c.dataset.id, v = b.dataset.v, o = v === 'k' ? 'w' : 'k';
       st[o] = st[o].filter(x => x !== id);
       if (!st[v].includes(id)) st[v].push(id);
-      c.classList.remove('open');
+      c.open = false;
       save(); paint(); snap();
-      return;
     }
-    c.classList.toggle('open');
-  });
-  $('deck').addEventListener('keydown', e => {
-    const c = e.target.closest('.card');
-    if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.classList.toggle('open'); }
   });
   $('onlyweak').addEventListener('change', e => { st.ow = e.target.checked; save(); paint(); snap(); });
-  $('reset').addEventListener('click', () => { st.k = []; st.w = []; st.ow = false; cards.forEach(c => c.classList.remove('open')); save(); paint(); snap(); });
+  $('reset').addEventListener('click', () => { st.k = []; st.w = []; st.ow = false; cards.forEach(c => { c.open = false; }); save(); paint(); snap(); });
   $('q').addEventListener('input', () => { filter(); snap(); });
 
   const start = d => {
@@ -450,18 +446,6 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
     paint(); filter();
   };
   if (hot && hot.ready) hot.ready(start); else start(null);
-}
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script>
-{
-  try {
-    renderMathInElement(document.body, {
-      delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
-      throwOnError: false
-    });
-  } catch (e) {}
 }
 </script>
 </body>
