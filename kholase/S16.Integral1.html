@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خلاصه انتگرال ۱</title>
+<meta name="claude:search" content="خلاصه‌ی جلسه ۱۶ ریاضی عمومی درباره‌ی انتگرال برای کنکور ارشد، به زبان محاوره‌ای فارسی. شامل برگه‌ی تقلب فرمول‌ها و خواص، جدول قابل جستجوی «الگو ← حرکت» برای تشخیص روش حل تست، تله‌های رایج، فلش‌کارت‌های تعاملی و خودآزمایی. شبیه یک جزوه‌ی مرور یا cheat sheet آموزشی با فرمول‌های ریاضی خوش‌خوان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ebebf3);--mut:light-dark(#5b5866,#a4a4ba);--line:light-dark(#e3e2ea,#272a3c);--pan:light-dark(#f4f4f8,#151828);--acc:light-dark(#1d2bd8,#8b94ff);--hero:light-dark(#1d2bd8,#121866);--g:light-dark(#08794a,#55d69a);--r:light-dark(#c4261d,#ff8078);--p:light-dark(#7a2fb0,#c993f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:34px 0 10px}
+.band{padding-block:clamp(30px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.lead{color:var(--mut);max-width:68ch;margin:0 0 8px}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.06em}
+.katex-display{direction:ltr;margin:14px 0;overflow-x:auto;overflow-y:hidden;padding-block:4px}
+.scroll,pre{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:700;text-align:start;color:var(--mut);font-size:14px;padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero small{display:block;opacity:.8;font-size:15px;margin-bottom:10px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.1;margin-bottom:16px}
+.hero p{margin:0 0 20px;opacity:.92;max-width:52ch}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plan li{display:flex;gap:12px;align-items:baseline;background:rgba(255,255,255,.1);border-radius:10px;padding:9px 14px}
+.plan b{font-size:15px;white-space:nowrap;opacity:.85}
+.fig{background:rgba(255,255,255,.07);border-radius:18px;padding:14px}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{display:flex;justify-content:space-around;gap:10px;font-weight:700;font-size:clamp(18px,2.4vw,24px);margin-top:6px;flex-wrap:wrap}
+.fig .cap span{direction:ltr}
+.fig .cap em{font-style:normal;font-weight:400;font-size:14px;opacity:.8;display:block;text-align:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <small>ریاضی عمومی · جلسه ۱۶ · خلاصه‌ی ۳۱ صفحه جزوه</small>
+      <h1>انتگرال ۱، هرچی لازمه تو یه صفحه</h1>
+      <p>از اول تا آخر جزوه یه چیز تکرار می‌شه: باید شکل انتگرال رو بشناسی و حرکت درست رو بزنی. اینجا همه‌ی فرمول‌ها هست، اینکه کِی چه حرکتی بزنی، تله‌ها، و چند تا فلش‌کارت برای اینکه مطمئن شی یادت مونده.</p>
+      <ol class="plan">
+        <li><b>۱۰ دقیقه</b><span>برگه‌ی تقلب رو یه دور بخون</span></li>
+        <li><b>۱۰ دقیقه</b><span>جدول «الگو ← حرکت» رو مرور کن</span></li>
+        <li><b>۵ تا ۱۵ دقیقه</b><span>فلش‌کارت‌ها و تله‌ها</span></li>
+        <li><b>۵ دقیقه</b><span>خودآزمایی آخر صفحه، بدون اینکه بالا رو نگاه کنی</span></li>
+      </ol>
+    </div>
+    <figure class="fig" aria-label="تفاوت انتگرال و مساحت">
+      <svg viewBox="0 0 400 230" role="img" aria-label="منحنی با دو ناحیه‌ی مثبت و یک ناحیه‌ی منفی">
+        <defs>
+          <clipPath id="up"><rect x="0" y="0" width="400" height="120"/></clipPath>
+          <clipPath id="dn"><rect x="0" y="120" width="400" height="110"/></clipPath>
+        </defs>
+        <path d="M40 120 C 60 50, 110 50, 130 120 C 150 205, 250 205, 270 120 C 290 50, 340 50, 360 120 Z" fill="#5fe0a3" fill-opacity=".55" clip-path="url(#up)"/>
+        <path d="M40 120 C 60 50, 110 50, 130 120 C 150 205, 250 205, 270 120 C 290 50, 340 50, 360 120 Z" fill="#ff8a80" fill-opacity=".6" clip-path="url(#dn)"/>
+        <line x1="20" y1="120" x2="385" y2="120" stroke="#fff" stroke-width="2"/>
+        <path d="M40 120 C 60 50, 110 50, 130 120 C 150 205, 250 205, 270 120 C 290 50, 340 50, 360 120" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <g fill="#fff" font-family="Vazirmatn,sans-serif" font-weight="800" text-anchor="middle" direction="ltr">
+          <text x="85" y="105" font-size="24">+3</text>
+          <text x="200" y="165" font-size="24">−5</text>
+          <text x="315" y="105" font-size="24">+3</text>
+          <text x="40" y="142" font-size="15" font-weight="500">a</text>
+          <text x="360" y="142" font-size="15" font-weight="500">b</text>
+        </g>
+      </svg>
+      <div class="cap">
+        <div><span>I = 3 − 5 + 3 = 1</span><em>انتگرال: جمع جبری</em></div>
+        <div><span>S = 3 + 5 + 3 = 11</span><em>مساحت: جمع قدرمطلق</em></div>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<style>
+.nav{position:static;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px);z-index:5}
+.nav .scroll{display:flex;gap:6px;max-width:1180px;margin-inline:auto;padding-block:8px;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;padding:8px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--pan);outline:2px solid var(--acc);outline-offset:-2px}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+</style>
+<nav class="nav" aria-label="بخش‌ها">
+  <div class="scroll">
+    <a href="#cheat">برگه‌ی تقلب</a>
+    <a href="#patterns">الگو ← حرکت</a>
+    <a href="#traps">تله‌ها</a>
+    <a href="#cards">فلش‌کارت</a>
+    <a href="#test">خودآزمایی</a>
+  </div>
+</nav>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.def{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.def li{background:var(--pan);border-radius:12px;padding:12px 16px}
+.def b{display:block}
+.props{margin:0;padding-inline-start:22px}
+.props li{margin-bottom:6px}
+.note{color:var(--mut);font-size:15px}
+.ftab td:first-child{color:var(--mut);width:2.2em}
+.ftab td:last-child{white-space:nowrap}
+.lem{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.lem li{border-inline-start:4px solid var(--p);padding:4px 16px 4px 0;padding-inline-start:16px}
+.lem b{color:var(--p)}
+.sub{background:var(--pan);border-radius:16px;padding:6px 20px 14px;border-inline-start:5px solid var(--g)}
+.sub h3{margin-top:18px;color:var(--g)}
+.sub ol{padding-inline-start:22px;margin:6px 0}
+.ids{list-style:none;padding:0;margin:0}
+.ids li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.ids small{color:var(--mut);font-size:14px}
+</style>
+<section class="band" id="cheat">
+  <div class="wrap">
+    <h2>برگه‌ی تقلب</h2>
+    <p class="lead">پایه‌ی کل فصل انتگرال همینجاست. جزءبه‌جزء، تغییر متغیر مثلثاتی و تجزیه‌ی کسرها مال جلسه‌های بعده. این جلسه فقط تغییر متغیر رو داره.</p>
+
+    <div class="cols">
+      <div>
+        <h3>تعریف: انتگرال یعنی برعکسِ مشتق</h3>
+        <ul class="def">
+          <li><b>نامعین</b>\(\int f(x)\,dx = F(x) + C\) که \(F' = f\). مثلاً چون \(d(x^2)=2x\,dx\)، پس \(\int 2x\,dx = x^2 + C\).</li>
+          <li><b>معین</b>\(\int_a^b f(x)\,dx = F(b) - F(a)\). اینجا دیگه \(C\) نداریم.</li>
+          <li><b>انتگرال با مساحت فرق داره</b>انتگرال جمع جبریه و زیر محور منفی حساب می‌شه. مساحت جمع قدرمطلق‌هاست. شکل بالای صفحه رو ببین.</li>
+        </ul>
+
+        <h3>هفت تا خاصیت که باید بلد باشی</h3>
+        <ol class="props">
+          <li>\(\int_a^a f\,dx = 0\)</li>
+          <li>\(\int_a^b f\,dx = -\int_b^a f\,dx\): کران‌ها رو جابه‌جا کنی، منفی می‌شه.</li>
+          <li>\(\int_a^b = \int_a^c + \int_c^b\): لازم نیست c بین a و b باشه. برای مساحت، توی ریشه‌ها بشکن.</li>
+          <li>اگه روی \([a,b]\) داشته باشیم \(f \le g\)، اون‌وقت \(\int_a^b f \le \int_a^b g\). پایه‌ی تست‌های مقایسه همینه.</li>
+          <li>\(\left|\int f\,dx\right| \le \int |f|\,dx\)</li>
+          <li>\(\int_a^b f(x)\,dx = \int_{a+c}^{b+c} f(x-c)\,dx\): کران و متغیر رو با هم شیفت بده.</li>
+          <li>\(\int (af + g)\,dx = a\int f\,dx + \int g\,dx\): خطیه.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3>۱۳ فرمول پایه، همه با + C</h3>
+        <div class="scroll">
+        <table class="ftab">
+          <thead><tr><th>#</th><th>انتگرال</th><th>جواب</th></tr></thead>
+          <tbody>
+            <tr><td>۱</td><td>\(\int x^n\,dx\)</td><td>\(\frac{x^{n+1}}{n+1}\) &nbsp;<span class="note">(n ≠ −1)</span></td></tr>
+            <tr><td>۲</td><td>\(\int \frac{dx}{x}\)</td><td>\(\ln|x|\)</td></tr>
+            <tr><td>۳</td><td>\(\int e^{ax}dx\,,\ \int a^x dx\)</td><td>\(\frac{1}{a}e^{ax}\,,\ \frac{a^x}{\ln a}\)</td></tr>
+            <tr><td>۴</td><td>\(\int \sin ax\,dx\)</td><td>\(-\frac{1}{a}\cos ax\)</td></tr>
+            <tr><td>۵</td><td>\(\int \cos ax\,dx\)</td><td>\(\frac{1}{a}\sin ax\)</td></tr>
+            <tr><td>۶</td><td>\(\int (1+\tan^2 ax)\,dx\)</td><td>\(\frac{1}{a}\tan ax\)</td></tr>
+            <tr><td>۷</td><td>\(\int \sec ax\tan ax\,dx\)</td><td>\(\frac{1}{a}\sec ax\)</td></tr>
+            <tr><td>۸</td><td>\(\int \sec ax\,dx\)</td><td>\(\frac{1}{a}\ln|\sec ax+\tan ax|\)</td></tr>
+            <tr><td>۹</td><td>\(\int \frac{dx}{\sqrt{a^2-x^2}}\)</td><td>\(\sin^{-1}\frac{x}{a}\)</td></tr>
+            <tr><td>۱۰</td><td>\(\int \frac{dx}{a^2+x^2}\)</td><td>\(\frac{1}{a}\tan^{-1}\frac{x}{a}\)</td></tr>
+            <tr><td>۱۱</td><td>\(\int \sinh x\,,\ \int\cosh x\)</td><td>\(\cosh x\,,\ \sinh x\)</td></tr>
+            <tr><td>۱۲</td><td>\(\int (1-\tanh^2 x)\,dx\)</td><td>\(\tanh x\)</td></tr>
+            <tr><td>۱۳</td><td>\(\int \frac{dx}{\sqrt{a^2+x^2}}\)</td><td>\(\sinh^{-1}\frac{x}{a}\)</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note">برای اثبات ۹ و ۱۰ فقط یه حرکت لازمه: \(a^2\) رو فاکتور بگیر و \(t = x/a\) بذار.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>سه تا لم که همه‌جا به کار میان</h3>
+        <ul class="lem">
+          <li><b>لم ۱: رادیکال و کسر رو توان کن.</b> \(\frac{1}{u^n}=u^{-n}\) و \(\sqrt[m]{u^n}=u^{n/m}\)، بعد فرمول توان. مثلاً \(\int\frac{dx}{x^3}=\frac{x^{-2}}{-2}+C\).</li>
+          <li><b>لم ۲: کسری که صورتش جمعه رو بشکن.</b> \(\frac{a+b}{c}=\frac{a}{c}+\frac{b}{c}\). تمرین ص۱۱۷: \(\int\frac{\sqrt[3]{x}+x^2}{\sqrt{x}}dx=\int(x^{-1/6}+x^{3/2})dx=\frac{x^{5/6}}{5/6}+\frac{x^{5/2}}{5/2}+C\)</li>
+          <li><b>لم ۳: x اضافه موند؟ برحسب t بنویسش.</b> مثلاً اگه \(t=x-1\) گرفتی، \(x=t+1\).</li>
+        </ul>
+
+        <div class="sub">
+          <h3>تغییر متغیر: اصل کاری این جلسه</h3>
+          \[\int f\big(g(x)\big)\,g'(x)\,dx=\int f(t)\,dt,\qquad t=g(x)\]
+          <b>t رو از کجا پیدا کنی؟</b>
+          <ol>
+            <li>عبارتی که زیر توان یا رادیکاله</li>
+            <li>عبارتی که مشتقش کنار dx ضرب شده</li>
+            <li>مشتق عبارت‌های معروف: \(d\sqrt u=\frac{du}{2\sqrt u}\)، \(d(e^u)=e^u du\)، \(d(\ln x)=\frac{dx}{x}\)، \(d(\tan x)=(1+\tan^2x)dx\)، \(d(\cot x)=-\frac{dx}{\sin^2x}\)</li>
+          </ol>
+          <p class="note">انتگرال معین بود؟ کران‌ها رو هم با همون t عوض کن. مثلاً با \(t=x^3\)، کران \(x=2\) می‌شه \(t=8\).</p>
+        </div>
+      </div>
+
+      <div>
+        <h3>اتحادهای کمکی</h3>
+        <ul class="ids">
+          <li><span>\(1\pm\sin x=\left(\sin\frac x2\pm\cos\frac x2\right)^2\)</span><small>برای \(\sqrt{1+\sin x}\)</small></li>
+          <li><span>\(1+\cos x=2\cos^2\frac x2\,,\ 1-\cos x=2\sin^2\frac x2\)</span><small>رادیکال‌های مثلثاتی</small></li>
+          <li><span>\((\sin x\pm\cos x)^2=1\pm\sin 2x\)</span></li>
+          <li><span>\((\sin^2x)'=\sin2x\,,\ (\cos^2x)'=-\sin 2x\)</span><small>\(\int\sin2x\,dx=\sin^2x+C=-\cos^2x+C\)</small></li>
+          <li><span>\(\tan^{-1}x+\tan^{-1}\frac1x=\frac\pi2\)</span><small>فقط برای x > 0 · ت۳</small></li>
+          <li><span>\(\tan^{-1}a-\tan^{-1}b=\tan^{-1}\frac{a-b}{1+ab}\)</span><small>ت۹</small></li>
+          <li><span>\(\cosh^2t=1+\sinh^2t\,,\ \cosh t=\frac{e^t+e^{-t}}{2}\)</span><small>ت۹ و ت۱۰</small></li>
+        </ul>
+
+        <h3>مقایسه‌ی دو انتگرال (ت۱ و ت۲)</h3>
+        <p>کران‌ها یکی‌ان؟ پس فقط تابع‌های زیر انتگرال رو روی همون بازه مقایسه کن. روش «می‌دانیم»: از خود بازه شروع کن و قدم‌به‌قدم جلو برو.</p>
+        <ul class="ids">
+          <li><span><b>ت۱، بازه‌ی (1, e):</b> \(0&lt;\ln x&lt;1\Rightarrow\sqrt{\ln x}&gt;\ln x\). چون \(1\approx\frac\pi3\) و \(e\) کمی از \(\frac{2\pi}3\) بیشتره، \(\sin x&gt;0\). پس \(\sin x\sqrt{\ln x}&gt;\sin x\ln x\) و هر دوشون از \(\sin x\) کمترن.</span></li>
+          <li><span><b>ت۲، بازه‌ی (0, 1):</b> \(x&gt;x^2\Rightarrow 3^x&gt;3^{x^2}\) و \((\tfrac13)^x&lt;(\tfrac13)^{x^2}\) و \((\tfrac13)^x&lt;3^x\)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--pan)}
+.find{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 8px}
+.find input{font:inherit;font-size:16px;flex:1 1 260px;max-width:440px;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.find input:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.find span{color:var(--mut);font-size:14px}
+#pat{background:var(--bg);border-radius:14px;overflow:hidden}
+#pat td:nth-child(2){color:var(--g);font-weight:500}
+#pat td:nth-child(3){color:var(--mut);font-size:15px}
+#pat th:first-child{width:34%}
+.empty{display:none;color:var(--mut);padding:16px 4px}
+</style>
+<section class="band alt" id="patterns">
+  <div class="wrap">
+    <h2>الگو ← حرکت</h2>
+    <p class="lead">سر جلسه شکل سؤال رو توی ستون اول پیدا کن و حرکت ستون دوم رو بزن. هر ردیف از یکی از تست‌های جزوه اومده. اگه یه کلمه یا علامت توی ذهنته (مثلاً «رادیکال»، «cosh» یا «ت۵»)، جستجوش کن.</p>
+    <div class="find">
+      <input id="q" type="search" placeholder="جستجو: رادیکال، ln، tan، ت۱۲ …" aria-label="جستجو در جدول الگوها" autocomplete="off">
+      <span id="cnt"></span>
+    </div>
+    <table id="pat" class="stack">
+      <thead><tr><th>اگه دیدی…</th><th>این کارو بکن</th><th>جواب / تست</th></tr></thead>
+      <tbody>
+        <tr><td>دو تا انتگرال با کران یکسان رو باید مقایسه کنی</td><td>تابع‌های زیر انتگرال رو روی بازه با «می‌دانیم» مقایسه کن</td><td>ت۱ · ت۲</td></tr>
+        <tr><td>بازه‌ی (0, 1)</td><td>\(x&gt;x^2\) و \(\sqrt x&gt;x\)</td><td>ت۲</td></tr>
+        <tr><td>\(\int_0^x\frac{dt}{1+t^2}+\int_0^{1/x}\frac{dt}{1+t^2}\)</td><td>\(\tan^{-1}x+\tan^{-1}\frac1x\)</td><td>\(\frac\pi2\) · ت۳</td></tr>
+        <tr><td>توان کوچیکِ یه دوجمله‌ای مثل \((1-x^2)^3\)</td><td>بسط بده و جمله‌به‌جمله انتگرال بگیر</td><td>\(\frac{32}{35}\) روی [−1,1] · ت۴</td></tr>
+        <tr><td>\(f(g(x))\cdot g'(x)\)</td><td>\(t=g(x)\) (رادیکال)</td><td>\(x^2\sqrt{x^3-1}\to\frac29(x^3-1)^{3/2}\) · ت۵ الف</td></tr>
+        <tr><td>بعد از تغییر متغیر یه x اضافه موند</td><td>x رو برحسب t بنویس (لم ۳)</td><td>\(\frac{x^3}{\sqrt{x^2-1}}\) · \(x(x-1)^{100}\) · ت۵ ب، پ</td></tr>
+        <tr><td>\(\frac{x^2}{x^6+64}\)</td><td>\(t=x^3\)، چون \(x^6=t^2\) ← فرمول \(\tan^{-1}\)</td><td>\(\frac{\pi}{96}\) روی [0,2] · ت۵ ت</td></tr>
+        <tr><td>\(\frac{(x-1)^5}{(2x+3)^7}\)</td><td>بنویس \(\left(\frac{x-1}{2x+3}\right)^5\frac{1}{(2x+3)^2}\) و \(t=\frac{x-1}{2x+3}\)، \(dt=\frac{5\,dx}{(2x+3)^2}\)</td><td>\(\frac{t^6}{30}\) · ت۵ ث</td></tr>
+        <tr><td>رادیکال توی رادیکال، و مشتق عبارت داخلی هم بیرونش</td><td>کل عبارت داخلی رو t بگیر</td><td>ت۵ ج</td></tr>
+        <tr><td>\(\frac{dx}{x\ln x}\)</td><td>\(t=\ln x\)</td><td>\(\ln|\ln x|\) · ت۵ چ</td></tr>
+        <tr><td>\(\sin x\cos^2x\)</td><td>\(t=\cos x\)</td><td>\(-\frac{\cos^3x}{3}\) · ت۵ ح</td></tr>
+        <tr><td>\(\frac{1+\tan^2\theta}{2+\tan^2\theta}\)</td><td>\(t=\tan\theta\)</td><td>\(\frac{1}{\sqrt2}\tan^{-1}\frac1{\sqrt2}\) روی [0, π/4] · ت۵ خ</td></tr>
+        <tr><td>\(\frac{dx}{\sin^2x\sqrt{\tan x}}\)</td><td>بنویس \(\frac{\sqrt{\cot x}}{\sin^2x}\) و \(t=\cot x\)</td><td>\(-\frac23(\cot x)^{3/2}\)</td></tr>
+        <tr><td>\(\frac{\sin2x}{1+\sin^4x}\)</td><td>\(t=\sin^2x\)، چون \(dt=\sin2x\,dx\)</td><td>\(\tan^{-1}(\sin^2x)\)</td></tr>
+        <tr><td>\(\sqrt{1+\sin x}\)</td><td>مربع کامل نیم‌زاویه: \(\left(\sin\frac x2+\cos\frac x2\right)^2\)</td><td>\(2\sin\frac x2-2\cos\frac x2\) · ت۵ د</td></tr>
+        <tr><td>\(\frac{\sin^3x+\cos^3x}{\sin^2x\cos^2x}\)</td><td>کسر رو بشکن: \(\frac{\sin x}{\cos^2x}+\frac{\cos x}{\sin^2x}\)</td><td>\(\frac1{\cos x}-\frac1{\sin x}\) · ت۵ ذ</td></tr>
+        <tr><td>\(\frac{dx}{\sqrt x(1+x)}\)</td><td>\(t=\sqrt x\)</td><td>\(2\tan^{-1}\sqrt x\) · ت۵ ر</td></tr>
+        <tr><td>\(\frac{\tan^{-1}x}{1+x^2}\)</td><td>\(t=\tan^{-1}x\)</td><td>\(\frac{\pi^2}{32}\) روی [0,1] · ت۶</td></tr>
+        <tr><td>\(\frac{x^3}{\sqrt{x^2+1}}\)</td><td>\(t=x^2+1\) و \(x^2=t-1\)</td><td>\(\frac43\) روی [0,√3] · ت۷</td></tr>
+        <tr><td>\(\frac{1}{e^x+1}\)</td><td>\(e^x\) رو توی صورت اضافه و کم کن: \(1-\frac{e^x}{e^x+1}\)</td><td>\(\ln(1+\frac1e)\) روی [1,∞) · ت۸</td></tr>
+        <tr><td>\(\frac{dt}{\cosh t}\)</td><td>راه ۱: \(\cosh t=\frac{e^t+e^{-t}}2\) و \(u=e^t\). راه ۲: صورت و مخرج × \(\cosh t\) و \(u=\sinh t\)</td><td>\(\tan^{-1}(\sinh x)\) · ت۹ · روی [0,∞) می‌شه \(\frac\pi2\) · ت۱۰</td></tr>
+        <tr><td>\(\frac1x\sqrt{(\ln x)^2+(\ln x)^3}\)</td><td>\(t=\ln x\)، بعد \(t\sqrt{1+t}\) با \(u=1+t\)</td><td>\(\frac{4(\sqrt2+1)}{15}\) روی [1,e] · ت۱۱</td></tr>
+        <tr><td>\(\frac{e^{1/x}}{x^2}\)</td><td>\(t=\frac1x\)</td><td>\(e-\sqrt e\) روی [1,2] · ت۱۲</td></tr>
+        <tr><td>\(\frac{dx}{\sqrt x\,(1-e^{-\sqrt x})}\)</td><td>\(t=\sqrt x\)، بعد \(\frac1{1-e^{-t}}=\frac{e^t}{e^t-1}\) و \(u=e^t-1\)</td><td>\(2\ln(e+1)\) روی [1,4] · ت۱۳</td></tr>
+        <tr><td>\(\frac{\tan x\sqrt{\sec x}+\sec x\sqrt{\tan x}}{\cos x}\)</td><td>\(\frac1{\cos x}=\sec x\) رو ضرب کن ← \(t=\sec x\) و \(u=\tan x\)</td><td>\(\frac23(\sec x\sqrt{\sec x}+\tan x\sqrt{\tan x})\) · ت۱۴</td></tr>
+        <tr><td>\(\frac{dx}{\sqrt{a^2-x^2}}\) یا \(\frac{dx}{a^2+x^2}\)</td><td>\(a^2\) رو فاکتور بگیر و \(t=\frac xa\)</td><td>فرمول ۹ و ۱۰</td></tr>
+      </tbody>
+    </table>
+    <p class="empty" id="none">چیزی پیدا نشد. یه کلمه‌ی دیگه امتحان کن.</p>
+  </div>
+</section>
+
+<style>
+.traps{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.traps li{padding:14px 18px;border-radius:14px;background:light-dark(#fdf1f0,#2a1418);border-inline-start:5px solid var(--r)}
+.traps b{color:var(--r);display:block;margin-bottom:2px}
+</style>
+<section class="band" id="traps">
+  <div class="wrap">
+    <h2>تله‌ها: اینجاها نمره از دست می‌ره</h2>
+    <ul class="traps">
+      <li><b>\(\int\frac{dx}x\) با فرمول توان حل نمی‌شه</b>n = −1 استثناست و جوابش \(\ln|x|\) می‌شه، نه \(\frac{x^0}{0}\).</li>
+      <li><b>انتگرال همون مساحت نیست</b>ناحیه‌ی زیر محور توی انتگرال منفی حساب می‌شه. برای مساحت توی ریشه‌ها بشکن و قدرمطلق بگیر.</li>
+      <li><b>کران‌ها یادت نره</b>توی انتگرال معین بعد از تغییر متغیر، یا کران‌ها رو ببر به t، یا جواب رو برگردون به x. ولی این دو تا رو قاطی نکن.</li>
+      <li><b>ضریب کم بود، جبرانش کن</b>اگه \(dt=3x^2dx\) ولی توی انتگرال فقط \(x^2dx\) داری، \(\frac13\) بیرون انتگرال می‌ره.</li>
+      <li><b>\(\sqrt{u^2}=|u|\)</b>توی ت۵ د بعد از مربع کامل، قدرمطلق می‌مونه.</li>
+      <li><b>جواب‌های متفاوت ممکنه همه درست باشن</b>\(\sin^2x\) و \(-\cos^2x\) و \(-\frac12\cos2x\) همه انتگرال \(\sin2x\) هستن. فقط توی ثابت فرق دارن.</li>
+      <li><b>\(\tan^{-1}x+\tan^{-1}\frac1x=\frac\pi2\) فقط برای x &gt; 0</b>برای x &lt; 0 جوابش \(-\frac\pi2\) می‌شه.</li>
+      <li><b>علامت و ضریب فرمول‌های پایه</b>\(\int\sin ax=-\frac1a\cos ax\) منفی داره. \(\int a^x dx=\frac{a^x}{\ln a}\) تقسیم بر ln a داره.</li>
+      <li><b>نامساوی رو فقط در عدد مثبت ضرب کن</b>توی ت۱ اول باید نشون بدی sin x روی (1, e) مثبته، بعد ضرب کنی.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:16px 0 18px}
+.meter{flex:1 1 220px;max-width:380px;height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.meter .k{background:var(--g)}.meter .w{background:var(--r)}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible,.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--bg);border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.card[hidden]{display:none}
+.card .qq{font-weight:700}
+.card .aa{display:none;border-top:1px dashed var(--line);padding-top:10px}
+.card.open .aa{display:block}
+.card .hint{color:var(--mut);font-size:13.5px}
+.card.open .hint{display:none}
+.card.k{border-color:var(--g)}.card.w{border-color:var(--r)}
+.marks{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.marks .ok{border-color:var(--g);color:var(--g)}.marks .no{border-color:var(--r);color:var(--r)}
+</style>
+<section class="band alt" id="cards">
+  <div class="wrap">
+    <h2>فلش‌کارت‌ها</h2>
+    <p class="lead">سؤال رو بخون و اول جوابش رو توی ذهنت بگو. بعد روی کارت بزن و جوابت رو چک کن. اونایی که بلد نبودی رو مرور بعدی دوباره بزن.</p>
+    <div class="bar">
+      <div class="meter" aria-hidden="true"><i class="k" id="mk"></i><i class="w" id="mw"></i></div>
+      <span id="score" aria-live="polite"></span>
+      <label class="chk"><input type="checkbox" id="onlyweak"> فقط اونایی که بلد نبودم</label>
+      <button class="btn" id="reset" type="button">از اول</button>
+    </div>
+    <div class="grid" id="deck">
+      <article class="card" tabindex="0" data-id="c1"><div class="qq">\(\int\frac{dx}{x}\) چی می‌شه؟ چرا فرمول توان جواب نمی‌ده؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(\ln|x|+C\). فرمول توان فقط برای n ≠ −1 کار می‌کنه.</div></article>
+      <article class="card" tabindex="0" data-id="c2"><div class="qq">\(\int\sin ax\,dx\) و \(\int\cos ax\,dx\)؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(-\frac1a\cos ax+C\) و \(\frac1a\sin ax+C\)</div></article>
+      <article class="card" tabindex="0" data-id="c3"><div class="qq">\(\int\frac{dx}{a^2+x^2}\) و \(\int\frac{dx}{\sqrt{a^2-x^2}}\)؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(\frac1a\tan^{-1}\frac xa\) و \(\sin^{-1}\frac xa\)، هر دو + C</div></article>
+      <article class="card" tabindex="0" data-id="c4"><div class="qq">\(\int\sec ax\,dx\)؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(\frac1a\ln|\sec ax+\tan ax|+C\)</div></article>
+      <article class="card" tabindex="0" data-id="c5"><div class="qq">سه تا راه برای پیدا کردن t توی تغییر متغیر؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">۱. عبارتی که زیر توان یا رادیکاله ۲. عبارتی که مشتقش کنار dx ضرب شده ۳. مشتق عبارت‌های معروف</div></article>
+      <article class="card" tabindex="0" data-id="c6"><div class="qq">بعد از تغییر متغیر یه x اضافه موند. چی‌کار می‌کنی؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">لم ۳: x رو از رابطه‌ی t برحسب t می‌نویسی. مثلاً توی \(\int x(x-1)^{100}dx\) با \(t=x-1\)، می‌شه \(x=t+1\).</div></article>
+      <article class="card" tabindex="0" data-id="c7"><div class="qq">\(\int\frac{dx}{x\ln x}\)؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(t=\ln x\)، \(dt=\frac{dx}x\) ← \(\int\frac{dt}t=\ln|\ln x|+C\)</div></article>
+      <article class="card" tabindex="0" data-id="c8"><div class="qq">\(\int\sqrt{1+\sin x}\,dx\): حرکت کلیدی چیه؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(1+\sin x=\left(\sin\frac x2+\cos\frac x2\right)^2\)، پس رادیکال با مربع می‌ره (با قدرمطلق) ← \(2\sin\frac x2-2\cos\frac x2+C\)</div></article>
+      <article class="card" tabindex="0" data-id="c9"><div class="qq">\(\int\frac{x^2}{x^6+64}dx\): t چیه؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(t=x^3\)، چون \(x^6=t^2\) و \(dt=3x^2dx\) ← \(\frac13\int\frac{dt}{t^2+64}=\frac1{24}\tan^{-1}\frac{x^3}8+C\)</div></article>
+      <article class="card" tabindex="0" data-id="c10"><div class="qq">\(\int\frac{dx}{e^x+1}\): حرکت کلیدی چیه؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">\(e^x\) رو توی صورت اضافه و کم کن: \(1-\frac{e^x}{e^x+1}\) ← \(x-\ln(e^x+1)+C\)</div></article>
+      <article class="card" tabindex="0" data-id="c11"><div class="qq">\(\int\frac{dt}{\cosh t}\) رو از چه دو راهی می‌شه حل کرد؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">راه ۱: \(\cosh t=\frac{e^t+e^{-t}}2\) ← \(\frac{2e^t}{e^{2t}+1}\) و \(u=e^t\). راه ۲: ضرب در \(\frac{\cosh t}{\cosh t}\) ← \(\frac{\cosh t}{1+\sinh^2t}\) و \(u=\sinh t\). جواب: \(\tan^{-1}(\sinh t)+C\)</div></article>
+      <article class="card" tabindex="0" data-id="c12"><div class="qq">سه تا ناحیه با مقدارهای 3 و 5− و 3. انتگرال چند می‌شه؟ مساحت چی؟</div><div class="hint">بزن تا جواب بیاد</div><div class="aa">انتگرال = 3 − 5 + 3 = 1 و مساحت = 3 + 5 + 3 = 11</div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.qs{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:q}
+.qs li{counter-increment:q;background:var(--pan);border-radius:14px;padding:14px 18px}
+.qs li::before{content:counter(q, persian) ". ";font-weight:800;color:var(--acc)}
+.qs details{margin-top:6px}
+.qs summary{cursor:pointer;color:var(--acc);font-weight:500;min-height:44px;display:flex;align-items:center;width:max-content;max-width:100%}
+.qs summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.qs details p{margin:4px 0 0}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="test">
+  <div class="wrap">
+    <h2>خودآزمایی ۵ دقیقه‌ای</h2>
+    <p class="lead">این پنج تا سؤال توی جزوه نبودن، ولی با همین حرکت‌ها حل می‌شن. بالای صفحه رو نگاه نکن. برای هر کدوم یه دقیقه وقت داری.</p>
+    <ol class="qs">
+      <li>\(\int\cos x\,\sqrt{\sin x}\,dx\)<details><summary>جواب</summary><p>\(t=\sin x\) ← \(\frac23(\sin x)^{3/2}+C\)</p></details></li>
+      <li>\(\int_0^1 x\,e^{x^2}dx\)<details><summary>جواب</summary><p>\(t=x^2\)، \(dt=2x\,dx\)، کران‌ها از 0 تا 1 ← \(\frac{e-1}2\)</p></details></li>
+      <li>\(\int\frac{e^x}{1+e^{2x}}dx\)<details><summary>جواب</summary><p>\(u=e^x\) ← \(\int\frac{du}{1+u^2}=\tan^{-1}(e^x)+C\)</p></details></li>
+      <li>\(\int x\sqrt{x+1}\,dx\)<details><summary>جواب</summary><p>\(t=x+1\) و \(x=t-1\) (لم ۳) ← \(\frac25(x+1)^{5/2}-\frac23(x+1)^{3/2}+C\)</p></details></li>
+      <li>بدون حساب کردن بگو کدوم بزرگ‌تره: \(\int_0^1e^x\,dx\) یا \(\int_0^1e^{x^2}dx\)؟<details><summary>جواب</summary><p>روی (0, 1) داریم \(x&gt;x^2\) و \(e^u\) صعودیه، پس \(e^x&gt;e^{x^2}\). اولی بزرگ‌تره.</p></details></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">خلاصه از روی جزوه‌ی جلسه ۱۶ ریاضی عمومی (انتگرال ۱). شماره‌ی تست‌ها (ت۱ تا ت۱۴) و صفحه‌ها همون شماره‌های جزوه‌ان.</div></footer>
+
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const KEY = 'int1-cards-v1';
+  let st = {k: [], w: [], ow: false, q: ''};
+  const hot = window.claude && window.claude.hot;
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = Object.assign(st, s); } catch (e) {}
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({k: st.k, w: st.w, ow: st.ow})); } catch (e) {} };
+  const cards = [...document.querySelectorAll('.card')];
+  const rows = [...document.querySelectorAll('#pat tbody tr')];
+  const fa = n => n.toLocaleString('fa-IR');
+
+  cards.forEach(c => {
+    const m = document.createElement('div');
+    m.className = 'marks';
+    m.innerHTML = '<button type="button" class="btn ok" data-v="k">بلد بودم</button><button type="button" class="btn no" data-v="w">بلد نبودم</button>';
+    c.querySelector('.aa').appendChild(m);
+  });
+
+  const paint = () => {
+    cards.forEach(c => {
+      const id = c.dataset.id;
+      c.classList.toggle('k', st.k.includes(id));
+      c.classList.toggle('w', st.w.includes(id));
+      c.hidden = st.ow && !st.w.includes(id);
+    });
+    const n = cards.length;
+    $('mk').style.width = (st.k.length / n * 100) + '%';
+    $('mw').style.width = (st.w.length / n * 100) + '%';
+    $('score').textContent = fa(st.k.length) + ' بلد · ' + fa(st.w.length) + ' نبلد · ' + fa(n - st.k.length - st.w.length) + ' مونده';
+    $('onlyweak').checked = st.ow;
+  };
+
+  const filter = () => {
+    const q = $('q').value.trim().toLowerCase();
+    let shown = 0;
+    rows.forEach(r => {
+      const ok = !q || r.textContent.toLowerCase().includes(q);
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    $('none').style.display = shown ? 'none' : 'block';
+    $('cnt').textContent = q ? fa(shown) + ' ردیف' : fa(rows.length) + ' الگو';
+  };
+
+  const snap = () => { if (hot) hot.snapshot(() => ({k: st.k, w: st.w, ow: st.ow, q: $('q').value})); };
+
+  $('deck').addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]');
+    const c = e.target.closest('.card');
+    if (!c) return;
+    if (b) {
+      const id = c.dataset.id, v = b.dataset.v, o = v === 'k' ? 'w' : 'k';
+      st[o] = st[o].filter(x => x !== id);
+      if (!st[v].includes(id)) st[v].push(id);
+      c.classList.remove('open');
+      save(); paint(); snap();
+      return;
+    }
+    c.classList.toggle('open');
+  });
+  $('deck').addEventListener('keydown', e => {
+    const c = e.target.closest('.card');
+    if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.classList.toggle('open'); }
+  });
+  $('onlyweak').addEventListener('change', e => { st.ow = e.target.checked; save(); paint(); snap(); });
+  $('reset').addEventListener('click', () => { st.k = []; st.w = []; st.ow = false; cards.forEach(c => c.classList.remove('open')); save(); paint(); snap(); });
+  $('q').addEventListener('input', () => { filter(); snap(); });
+
+  const start = d => {
+    if (d && Array.isArray(d.k)) { st.k = d.k; st.w = d.w || []; st.ow = !!d.ow; $('q').value = d.q || ''; }
+    paint(); filter();
+  };
+  if (hot && hot.ready) hot.ready(start); else start(null);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+  try {
+    renderMathInElement(document.body, {
+      delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}],
+      throwOnError: false
+    });
+  } catch (e) {}
+}
+</script>
+</body>
+</html>

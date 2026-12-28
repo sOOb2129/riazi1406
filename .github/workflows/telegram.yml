@@ -1,0 +1,70 @@
+name: ارسال خلاصه به تلگرام
+
+on:
+  push:
+    branches: [main]
+    paths: ['kholase/**.html']
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'مسیر فایل، مثلاً kholase/S16.Integral1.html (خالی بذاری آخرین خلاصه می‌ره)'
+        required: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: پیدا کردن خلاصه‌های جدید
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          INPUT_FILE: ${{ github.event.inputs.file }}
+        run: |
+          git config core.quotepath false
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ -n "$INPUT_FILE" ]; then
+              printf '%s\n' "$INPUT_FILE" > files.txt
+            else
+              git log --format= --name-only --diff-filter=AM -- 'kholase/*.html' | grep . | head -1 > files.txt
+            fi
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            git show --format= --name-only --diff-filter=AM HEAD -- 'kholase/*.html' | grep . > files.txt || true
+          else
+            git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'kholase/*.html' > files.txt
+          fi
+          echo "این‌ها فرستاده می‌شن:"
+          cat files.txt
+
+      - name: ارسال با بات تلگرام
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$CHAT_ID" ]; then
+            echo "::error::TELEGRAM_BOT_TOKEN یا TELEGRAM_CHAT_ID توی Secrets ریپو تنظیم نشده."
+            exit 1
+          fi
+          sent=0
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            name=$(basename "$f" .html)
+            resp=$(curl -sS \
+              --form-string chat_id="$CHAT_ID" \
+              --form-string caption="📘 خلاصه‌ی امروز: $name
+          فایل رو باز کن (با مرورگر گوشی یا لپ‌تاپ)." \
+              -F document=@"$f" \
+              "https://api.telegram.org/bot${TOKEN}/sendDocument")
+            if echo "$resp" | grep -q '"ok":true'; then
+              echo "فرستاده شد: $f"
+              sent=$((sent+1))
+            else
+              echo "::error::ارسال $f نشد. اگه بات رو هنوز /start نکردی، اول اون کار رو بکن."
+              echo "$resp" | sed "s/${TOKEN}/***/g"
+              exit 1
+            fi
+          done < files.txt
+          echo "تعداد فایل فرستاده‌شده: $sent"
