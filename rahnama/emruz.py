@@ -4,6 +4,8 @@
 قاعده:
 - اگر barname.csv ردیف دارد: ردیف‌هایی که تاریخشان امروز یا قبل از امروز است (به وقت تهران، تاریخ شمسی)،
   PDFشان در jozve/ هست و هنوز خلاصه ندارند. قدیمی‌ترها اول، حداکثر ۳ تا در هر اجرا.
+  ستون جزوه می‌تواند اسم کامل فایل باشد یا فقط شماره‌ی جلسه (مثل S17): آن‌وقت PDFی که با همان شماره شروع می‌شود برداشته می‌شود.
+  ردیفی که ستون جزوه‌اش خالی است (مثلاً روز آزمون آزمایشی) فقط یادداشت است.
 - اگر barname.csv ردیفی ندارد: اولین PDF بدون خلاصه، به ترتیب شماره‌ی جلسه (S<n>).
 
 استفاده: python3 rahnama/emruz.py          (از ریشه‌ی مخزن)
@@ -39,6 +41,33 @@ def g2j(gy, gm, gd):
     return jy, jm, jd
 
 
+def j2g(jy, jm, jd):
+    """تبدیل تاریخ شمسی به میلادی (datetime.date)."""
+    jy += 1595
+    days = -355668 + (365 * jy) + ((jy // 33) * 8) + (((jy % 33) + 3) // 4) + jd
+    days += (jm - 1) * 31 if jm < 7 else ((jm - 7) * 30) + 186
+    gy = 400 * (days // 146097)
+    days %= 146097
+    if days > 36524:
+        days -= 1
+        gy += 100 * (days // 36524)
+        days %= 36524
+        if days >= 365:
+            days += 1
+    gy += 4 * (days // 1461)
+    days %= 1461
+    if days > 365:
+        gy += (days - 1) // 365
+        days = (days - 1) % 365
+    gd = days + 1
+    leap = (gy % 4 == 0 and gy % 100 != 0) or gy % 400 == 0
+    for gm, ml in enumerate([31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], 1):
+        if gd <= ml:
+            break
+        gd -= ml
+    return dt.date(gy, gm, gd)
+
+
 def today_jalali():
     tehran = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3, minutes=30)
     return g2j(tehran.year, tehran.month, tehran.day)
@@ -64,6 +93,22 @@ def pdf_name(text):
     return n
 
 
+def session_no(name):
+    m = re.match(r'[sS]0*(\d+)', name)
+    return int(m.group(1)) if m else None
+
+
+def resolve(name, pdfs):
+    """اسم ستون جزوه را به یکی از PDFهای jozve/ وصل می‌کند (اسم کامل یا شماره‌ی جلسه)."""
+    if name in pdfs:
+        return name
+    n = session_no(name)
+    if n is None:
+        return name
+    same = [p for p in pdfs if session_no(p) == n]
+    return same[0] if len(same) == 1 else name
+
+
 def done(pdf):
     return os.path.exists(os.path.join(ROOT, 'kholase', os.path.splitext(pdf)[0] + '.html'))
 
@@ -75,26 +120,31 @@ def session_key(name):
 
 def read_plan():
     path = os.path.join(ROOT, 'barname.csv')
-    rows, problems = [], []
+    rows, problems, notes = [], [], []
     if not os.path.exists(path):
-        return rows, problems
+        return rows, problems, notes
     with open(path, encoding='utf-8-sig', newline='') as f:
         for i, r in enumerate(csv.reader(f), 1):
             if i == 1 or not r or not any(c.strip() for c in r):
                 continue
             date = parse_date(r[0]) if r else None
             name = pdf_name(r[1]) if len(r) > 1 else ''
+            note = r[2].strip() if len(r) > 2 else ''
+            if date and not name and note:
+                notes.append((date, note))
+                continue
             if not date or not name:
                 problems.append(f'ردیف {i}: تاریخ یا اسم جزوه خوانا نیست: {",".join(r)}')
                 continue
             rows.append((date, i, name))
-    return rows, problems
+    return rows, problems, notes
 
 
 def main():
     jozve = os.path.join(ROOT, 'jozve')
     pdfs = sorted((f for f in os.listdir(jozve) if f.lower().endswith('.pdf')), key=session_key) if os.path.isdir(jozve) else []
-    rows, problems = read_plan()
+    rows, problems, notes = read_plan()
+    rows = [(date, i, resolve(name, pdfs)) for date, i, name in rows]
     today = today_jalali()
 
     if '--check' in sys.argv:
@@ -102,6 +152,8 @@ def main():
         for date, i, name in sorted(rows):
             state = 'ساخته شده' if done(name) else ('PDF نیست' if name not in pdfs else ('موعدش رسیده' if date <= today else 'منتظر'))
             print('%d/%02d/%02d  %s  %s' % (*date, name, state))
+        for date, note in sorted(notes):
+            print('%d/%02d/%02d  (یادداشت) %s' % (*date, note))
         for p in problems:
             print(p)
         return

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """یادآور مرور با فاصله: هر روز خلاصه‌هایی را که موعد مرورشان رسیده با بات تلگرام دوباره می‌فرستد.
 
-موعد مرور از روزی حساب می‌شود که خلاصه اولین بار در kholase/ قرار گرفته (از تاریخچه‌ی git):
-۱، ۳، ۷ و ۲۱ روز بعد.
+موعد مرور از روزی حساب می‌شود که آن جزوه خوانده می‌شود: روز برنامه‌اش در barname.csv، یا اگر خلاصه دیرتر
+ساخته شد، روزی که اولین بار در kholase/ قرار گرفت (از تاریخچه‌ی git). مرورها ۱، ۳، ۷ و ۲۱ روز بعد است.
+روزهای آزمون آزمایشی (ردیف‌های یادداشت barname.csv) هم از ۳ روز قبل در پیام یادآوری می‌شوند.
 
 استفاده:
   python3 rahnama/morur.py            ارسال مرور امروز (به TOKEN و CHAT_ID در محیط نیاز دارد)
@@ -19,7 +20,7 @@ import urllib.request
 import uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from emruz import ROOT, g2j  # noqa: E402
+from emruz import ROOT, g2j, j2g, read_plan, resolve  # noqa: E402
 
 OFFSETS = [1, 3, 7, 21]
 TEHRAN = dt.timezone(dt.timedelta(hours=3, minutes=30))
@@ -47,22 +48,52 @@ def added_on(path):
     return dt.datetime.fromisoformat(out[-1]).astimezone(TEHRAN).date()
 
 
-def due(day):
+def planned():
+    jozve = os.path.join(ROOT, 'jozve')
+    pdfs = [f for f in os.listdir(jozve) if f.lower().endswith('.pdf')] if os.path.isdir(jozve) else []
+    rows, _, notes = read_plan()
+    plan = {}
+    for date, _, name in rows:
+        stem = os.path.splitext(resolve(name, pdfs))[0]
+        plan.setdefault(stem, j2g(*date))
+    return plan, [(j2g(*d), n) for d, n in notes]
+
+
+def due(day, plan):
     items = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'kholase', '*.html'))):
         rel = os.path.relpath(path, ROOT)
         start = added_on(rel)
         if start is None:
             continue
+        stem = os.path.splitext(os.path.basename(rel))[0]
+        if stem in plan and plan[stem] > start:
+            start = plan[stem]
         gap = (day - start).days
         if gap in OFFSETS:
             items.append((gap, rel))
     return sorted(items, reverse=True)
 
 
-def message(day, items):
-    jy, jm, jd = g2j(day.year, day.month, day.day)
-    lines = [f'🔁 مرور امروز، {WEEKDAYS[day.weekday()]} {fa(jd)} {MONTHS[jm - 1]}', '']
+def jdate(d):
+    jy, jm, jd = g2j(d.year, d.month, d.day)
+    return f'{WEEKDAYS[d.weekday()]} {fa(jd)} {MONTHS[jm - 1]}'
+
+
+def message(day, items, soon, final=None):
+    head = f'🔁 مرور امروز، {jdate(day)}'
+    if final and final > day:
+        head += f'  ·  {fa((final - day).days)} روز تا کنکور'
+    lines = [head, '']
+    for d, note in soon:
+        left = (d - day).days
+        when = 'امروز' if left == 0 else ('فردا' if left == 1 else f'{fa(left)} روز دیگه')
+        lines.append(f'⏳ {when}: {note}')
+    if soon:
+        lines.append('')
+    if not items:
+        lines.append('امروز خلاصه‌ای برای مرور نیست.')
+        return '\n'.join(lines)
     for gap, rel in items:
         name = os.path.splitext(os.path.basename(rel))[0]
         when = 'دیروز' if gap == 1 else f'{fa(gap)} روز پیش'
@@ -96,11 +127,15 @@ def post(token, method, fields, files=()):
 
 def main():
     day = today()
-    items = due(day)
-    if not items:
+    plan, notes = planned()
+    items = due(day, plan)
+    exam = lambda n: 'آزمون آزمایشی' in n or 'کنکور' in n
+    soon = sorted((d, n) for d, n in notes if (exam(n) and 0 <= (d - day).days <= 3) or (not exam(n) and d == day))
+    final = next((d for d, n in notes if n.strip().startswith('کنکور') and d >= day), None)
+    if not items and not soon:
         print('امروز مروری نیست.')
         return
-    text = message(day, items)
+    text = message(day, items, soon, final)
     print(text)
     print('فایل‌ها:', ', '.join(rel for _, rel in items))
     if '--dry' in sys.argv:
@@ -113,6 +148,9 @@ def main():
 
     post(token, 'sendMessage', {'chat_id': chat, 'text': text})
     paths = [os.path.join(ROOT, rel) for _, rel in items]
+    if not paths:
+        print('فقط یادآور آزمون فرستاده شد')
+        return
     if len(paths) == 1:
         post(token, 'sendDocument', {'chat_id': chat}, [('document', paths[0])])
     else:
